@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deploying the API with Docker and NGINX | ASE-230 Project 2 Documentation</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <a class="site-title" href="/">ASE-230 Project 2 Documentation</a>
+    <nav>
+      <a href="/projects/">Projects</a>
+      <a href="/about/">About</a>
+    </nav>
+  </header>
+  <main>
+    
+<h1>Deploying the API with Docker and NGINX</h1>
+<h2 id="the-three-containers">The Three Containers</h2>
+<pre tabindex="0"><code>Browser :8000 -&gt; nginx :80 -&gt; php (PHP-FPM) :9000 -&gt; mysql :3306
+</code></pre><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nginx</code></td>
+<td>Web server; serves the Laravel <code>public/</code> folder and forwards PHP requests</td>
+</tr>
+<tr>
+<td><code>php</code></td>
+<td>PHP-FPM; runs the Laravel application</td>
+</tr>
+<tr>
+<td><code>mysql</code></td>
+<td>Database; its data is kept in a named volume</td>
+</tr>
+</tbody>
+</table>
+<h2 id="start-everything-with-one-command">Start Everything with One Command</h2>
+<p>Requirements: Docker Desktop. Windows: run the commands from WSL2.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cd code
+</span></span><span style="display:flex;"><span>bash setup.sh
+</span></span></code></pre></div><h2 id="what-setupsh-does">What <code>setup.sh</code> Does</h2>
+<ol>
+<li>Checks that Docker and Docker Compose are available.</li>
+<li>Copies <code>env.example</code> to <code>code/.env</code> so Docker Compose can read the MySQL settings.</li>
+<li>Builds the images and creates the Laravel project.</li>
+<li>Kills any other Docker containers running on port 8000</li>
+<li>Writes the Laravel <code>.env</code> file, installs dependencies, and generates the app key.</li>
+<li>Installs Sanctum and copies my own files from <code>api-src/</code>.</li>
+<li>Starts the three containers and waits until MySQL is healthy and nginx and php are running.</li>
+<li>Runs the migrations and seeders.</li>
+<li>Prints the API URL and how to stop the stack.</li>
+</ol>
+<p>The script can be run again safely. It stops with an error if any step fails.</p>
+<h2 id="check-that-it-works">Check That It Works</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker compose ps
+</span></span><span style="display:flex;"><span>curl -H <span style="color:#e6db74">&#34;Accept: application/json&#34;</span> http://localhost:8000/api/books
+</span></span></code></pre></div><p><img src="/images/docker-deployment.png" alt="Running containers and an API response"></p>
+<h2 id="stop-and-reset">Stop and Reset</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker compose down        <span style="color:#75715e"># stop; the database is kept</span>
+</span></span><span style="display:flex;"><span>docker compose down -v     <span style="color:#75715e"># stop and DELETE the database</span>
+</span></span></code></pre></div><h2 id="common-problems">Common Problems</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port 8000 already in use</td>
+<td>Stop the other service, or change the published port in <code>docker-compose.yml</code></td>
+</tr>
+<tr>
+<td>Containers do not become healthy</td>
+<td><code>docker compose logs mysql php nginx</code></td>
+</tr>
+<tr>
+<td><code>502 Bad Gateway</code></td>
+<td>The <code>php</code> container is not running; check its logs</td>
+</tr>
+<tr>
+<td>Start over completely</td>
+<td><code>docker compose down -v</code>, delete <code>code/laravel/</code>, run <code>bash setup.sh</code></td>
+</tr>
+</tbody>
+</table>
+
+
+  </main>
+  <footer>
+    <a href="https://github.com/miketayl0-003">GitHub</a> |
+    <a href="mailto:taylorm58@mymail.nku.edu">E-Mail</a>
+  </footer>
+</body>
+</html>

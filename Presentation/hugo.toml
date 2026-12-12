@@ -1,0 +1,6 @@
+baseURL = 'https://miketayl0-003.github.io/'
+title = 'ASE-230 Project 2 Documentation'
+
+[params]
+  github = 'https://github.com/miketayl0-003'
+  email = 'taylorm58@mymail.nku.edu'

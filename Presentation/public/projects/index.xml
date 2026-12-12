@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Projects on ASE-230 Project 2 Documentation</title>
+    <link>http://localhost:1313/projects/</link>
+    <description>Recent content in Projects on ASE-230 Project 2 Documentation</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/projects/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Library APIs with Laravel</title>
+      <link>http://localhost:1313/projects/api-tutorial/</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/api-tutorial/</guid>
+      <description>Michael Taylor&#xA;What does this API do? This is a simple REST API for managing a library (books and loans) using both PHP and MySQL.&#xA;There are 10 total endpoints: 6 for managing the books themselves, and 4 for the loans, with all 4 of the loan endpoints requiring Bearer Tokens&#xA;Book Endpoints # Method Endpoint Auth 1 GET /books none 2 GET /books/{id} none 3 GET /books/search none 4 POST /books none 5 PUT /books/{id} none 6 DELETE /books/{id} none Loan Endpoints # Method Endpoint Auth 7 POST /loans Bearer Token 8 PUT /loans/{id}/return Bearer Token 9 GET /loans/user/{user_id} Bearer Token 10 DELETE /loans/{id} Bearer Token Database Table: books — id, title, author, created_at Table: loans — id, book_id, user_id, loan_date, return_date, status</description>
+    </item>
+    <item>
+      <title>Deploying the API with Docker and NGINX</title>
+      <link>http://localhost:1313/projects/docker-deployment/</link>
+      <pubDate>Tue, 15 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/docker-deployment/</guid>
+      <description>The Three Containers Browser :8000 -&amp;gt; nginx :80 -&amp;gt; php (PHP-FPM) :9000 -&amp;gt; mysql :3306 Service Role nginx Web server; serves the Laravel public/ folder and forwards PHP requests php PHP-FPM; runs the Laravel application mysql Database; its data is kept in a named volume Start Everything with One Command Requirements: Docker Desktop. Windows: run the commands from WSL2.&#xA;cd code bash setup.sh What setup.sh Does Checks that Docker and Docker Compose are available.</description>
+    </item>
+  </channel>
+</rss>
